@@ -9,3 +9,4 @@ dist/
 __pycache__/
 .course-reports/
 cookies.txt
+bigfile.txt
