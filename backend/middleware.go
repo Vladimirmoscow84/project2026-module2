@@ -19,7 +19,7 @@ func (a *App) authMiddleware(next http.Handler) http.Handler {
 		//get the cookie with access-token
 		cookie, err := r.Cookie("edu_session")
 		if err != nil {
-			writeError(w, http.StatusUnauthorized, "unautorized", "Valid sessin required")
+			writeError(w, http.StatusUnauthorized, "unauthorized", "Valid session required")
 			return
 		}
 

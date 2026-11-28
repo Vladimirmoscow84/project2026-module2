@@ -8,6 +8,7 @@ import (
 	"log"
 	"net/http"
 	"os"
+	"strconv"
 	"time"
 
 	"github.com/jackc/pgx/v5"
@@ -31,8 +32,23 @@ func openDB() (*sql.DB, error) {
 	if err != nil {
 		return nil, fmt.Errorf("database configuration invalid")
 	}
-	config.Host = "db"
-	config.Port = 5432
+	//config.Host = "db"
+	config.Host = os.Getenv("POSTGRES_HOST")
+	if config.Host == "" {
+		config.Host = "db" // значение по умолчанию (для Docker)
+	}
+
+	//config.Port = 5432
+	portStr := os.Getenv("POSTGRES_PORT")
+	if portStr == "" {
+		portStr = "5432" // значение по умолчанию (для Docker)
+	}
+	port, err := strconv.Atoi(portStr)
+	if err != nil {
+		return nil, fmt.Errorf("invalid POSTGRES_PORT")
+	}
+	config.Port = uint16(port)
+
 	config.User = os.Getenv("POSTGRES_USER")
 	config.Password = os.Getenv("POSTGRES_PASSWORD")
 	config.Database = os.Getenv("POSTGRES_DB")
